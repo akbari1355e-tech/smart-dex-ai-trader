@@ -9,7 +9,8 @@
     "scan:pool": "tsx src/scan-pool.ts",
     "typecheck": "tsc --noEmit",
     "build": "tsc",
-    "start": "node dist/index.js"
+    "start": "node dist/index.js",
+    "scan:newtokens": "tsx src/scan-new-tokens.ts"
   },
   "engines": {
     "node": ">=20"
