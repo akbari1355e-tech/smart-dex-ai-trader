@@ -1,0 +1,21 @@
+{
+  "name": "smart-dex-ai-trader",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Multi-chain DEX scanner and paper-trading research bot",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
