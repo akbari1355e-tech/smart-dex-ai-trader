@@ -23,6 +23,12 @@ export function checkPaperTradeRisk(
     reasons.push("Liquidity is below the configured minimum.");
   }
   if (score.total < limits.minScore) reasons.push("Score is below the configured minimum.");
+  if (score.warnings.includes("Contract verification has not been confirmed.")) {
+    reasons.push("Contract verification is required before paper trading.");
+  }
+  if (score.warnings.includes("Sellability has not been independently checked.")) {
+    reasons.push("Independent sellability verification is required before paper trading.");
+  }
   if (estimatedPriceImpactPct > limits.maxPriceImpactPct) {
     reasons.push("Estimated price impact exceeds the configured maximum.");
   }
