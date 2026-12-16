@@ -35,6 +35,7 @@ export function scorePair(pair: TokenPair, safety: SafetySignals = {}): ScoreBre
   if ((pair.liquidityUsd ?? 0) < 10_000) warnings.push("Low liquidity: exit risk may be high.");
   if ((pair.volume24hUsd ?? 0) <= 0) warnings.push("24-hour volume is missing or zero.");
   if (safety.honeypotRisk === "high") warnings.push("High honeypot-risk signal.");
+  if (safety.contractVerified !== true) warnings.push("Contract verification has not been confirmed.");
   if (safety.sellabilityChecked !== true) warnings.push("Sellability has not been independently checked.");
   if (!pair.marketCapUsd && !pair.fdvUsd) warnings.push("Market cap and FDV are unavailable.");
 
